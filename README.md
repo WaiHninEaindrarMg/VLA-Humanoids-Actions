@@ -92,14 +92,18 @@ Robot State (30D) ──► State MLP         ──► [State]   ┘           
 
 ## 5. Evaluation Results
 
-Trained for **55 epochs** in **243.1 seconds** on an **NVIDIA GeForce RTX 5070 Ti (16 GB)** (Smooth L1 loss `0.07277 -> 0.00057`).  
-Evaluated in closed-loop MuJoCo across **120 unseen episodes** (`10` unseen seeds `2000..2009` × `4` actions × `3` conditions):
+Trained for **55 epochs** in **227.5 seconds** on an **NVIDIA GeForce RTX 5070 Ti (16 GB)** using an **episode-level 80/20 Train/Validation split** (`64` train episodes / `16` completely unseen validation episodes) with brightness, noise, and single-camera cutout augmentations:
+- **Final Train Loss:** `0.00084` | **Best Validation Loss (unseen episodes):** `0.00484` (smooth convergence with no overfitting divergence)
+
+Evaluated in closed-loop MuJoCo across **300 unseen episodes** (`15` unseen seeds `2000..2014` × `4` actions × `5` stress-test conditions) with **randomized Blue, Chair, Red, and Ground-Phone positions every episode**:
 
 | Evaluation Condition | Overall Success | `sit` | `fight` | `fall` | `pick_phone` | Amortized Speed (RTX 5070 Ti) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Clean, canonical prompt | **100.0%** (`40/40`) | `10/10` | `10/10` | `10/10` | `10/10` | `1,969 Hz` (`0.51 ms/step`) |
-| Held-out unseen paraphrase | **100.0%** (`40/40`) | `10/10` | `10/10` | `10/10` | `10/10` | `1,901 Hz` (`0.53 ms/step`) |
-| Low-light (`0.60x` brightness) | **100.0%** (`40/40`) | `10/10` | `10/10` | `10/10` | `10/10` | `2,013 Hz` (`0.50 ms/step`) |
+| Clean (randomized positions) | **100.0%** (`60/60`) | `15/15` | `15/15` | `15/15` | `15/15` | `1,822 Hz` (`0.55 ms/step`) |
+| Held-out unseen paraphrase | **100.0%** (`60/60`) | `15/15` | `15/15` | `15/15` | `15/15` | `1,842 Hz` (`0.54 ms/step`) |
+| Low-light (`0.60x` brightness) | **100.0%** (`60/60`) | `15/15` | `15/15` | `15/15` | `15/15` | `1,893 Hz` (`0.53 ms/step`) |
+| Front-camera blackout (Side + Top only) | **100.0%** (`60/60`) | `15/15` | `15/15` | `15/15` | `15/15` | `1,885 Hz` (`0.53 ms/step`) |
+| **OOD `2×` Position Shift (stress test)** | **91.7%** (`55/60`) | `13/15` | `14/15` | `14/15` | `14/15` | `1,897 Hz` (`0.53 ms/step`) |
 
 ![Mini-VLA Training Convergence and Live Evaluation Results](assets/fig1_vla_results.png)
 

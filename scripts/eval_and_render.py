@@ -81,14 +81,16 @@ def rollout_vla(
     seed: int,
     device: torch.device,
     brightness: float = 1.0,
+    noise_scale: float = 1.0,
+    drop_front_cam: bool = False,
     replan_every: int = 4,
     record_frames: bool = False,
     banner_text: str = "",
     hi_res_env: HumanoidActionEnv | None = None,
 ):
-    env.reset(seed=seed, noise_scale=0.6)
+    env.reset(seed=seed, noise_scale=noise_scale)
     if hi_res_env is not None:
-        hi_res_env.reset(seed=seed, noise_scale=0.6)
+        hi_res_env.reset(seed=seed, noise_scale=noise_scale)
 
     state_mean = norm_stats["state_mean"]
     state_std = norm_stats["state_std"]
@@ -110,6 +112,8 @@ def rollout_vla(
                 front = np.clip(front * brightness, 0.0, 1.0)
                 side = np.clip(side * brightness, 0.0, 1.0)
                 top = np.clip(top * brightness, 0.0, 1.0)
+            if drop_front_cam:
+                front = np.zeros_like(front)
 
             front_t = torch.from_numpy(front).permute(2, 0, 1).unsqueeze(0).to(device)
             side_t = torch.from_numpy(side).permute(2, 0, 1).unsqueeze(0).to(device)
@@ -183,11 +187,13 @@ def main():
         env.close()
         return
 
-    # Full benchmark across 3 conditions (matching reference repo style)
+    # Full 5-condition stress-test benchmark (randomized positions, no fixed layout!)
     conditions = [
-        ("clean_canonical", "Clean (Canonical Prompt)", {a: TRAIN_PROMPTS[a][0] for a in ACTIONS}, 1.0),
-        ("unseen_paraphrase", "Held-Out Unseen Paraphrase", TEST_PROMPTS, 1.0),
-        ("low_light", "Low-Light (0.60x Brightness)", {a: TRAIN_PROMPTS[a][0] for a in ACTIONS}, 0.60),
+        ("clean_canonical", "Clean (Randomized Pos)", {a: TRAIN_PROMPTS[a][0] for a in ACTIONS}, 1.0, 1.0, False),
+        ("unseen_paraphrase", "Held-Out Unseen Paraphrase", TEST_PROMPTS, 1.0, 1.0, False),
+        ("low_light", "Low-Light (0.60x Brightness)", {a: TRAIN_PROMPTS[a][0] for a in ACTIONS}, 0.60, 1.0, False),
+        ("cam_dropout", "Front-Cam Blackout", TEST_PROMPTS, 1.0, 1.0, True),
+        ("ood_shift", "OOD 2x Position Shift", TEST_PROMPTS, 1.0, 2.0, False),
     ]
 
     env = HumanoidActionEnv(image_size=96)
@@ -196,9 +202,12 @@ def main():
     results = {}
     demo_frames = []
 
-    print(f"=== Lesson 6: Evaluating Mini-VLA ({args.seeds} unseen seeds x 4 actions x 3 conditions = {args.seeds*12} episodes) ===")
+    print(
+        f"=== Lesson 6: Stress-Test Evaluation ({args.seeds} unseen seeds x 4 actions x "
+        f"{len(conditions)} conditions = {args.seeds * 4 * len(conditions)} episodes) ==="
+    )
 
-    for cond_key, cond_label, prompt_map, brightness in conditions:
+    for cond_key, cond_label, prompt_map, brightness, noise_scale, drop_front in conditions:
         per_action = {}
         total_pass = 0
         total_eps = 0
@@ -222,6 +231,8 @@ def main():
                     seed=seed,
                     device=device,
                     brightness=brightness,
+                    noise_scale=noise_scale,
+                    drop_front_cam=drop_front,
                     record_frames=record,
                     banner_text=banner,
                     hi_res_env=hi_res_env if record else None,

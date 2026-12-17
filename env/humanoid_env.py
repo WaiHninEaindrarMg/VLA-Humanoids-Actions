@@ -70,6 +70,13 @@ class HumanoidActionEnv:
         self._red_r_hand_site_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, "red_r_hand_site")
         self._green_r_hand_site_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, "green_r_hand_site")
         self._pelvis_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "pelvis")
+        self._chair_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "chair")
+        self._red_pelvis_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "red_pelvis")
+
+        # Save nominal body positions so each reset randomizes cleanly around them
+        self._chair_base_pos = self.model.body_pos[self._chair_body_id].copy()
+        self._red_base_pos = self.model.body_pos[self._red_pelvis_body_id].copy()
+        self._phone_ground_pos = PHONE_GROUND_POS.copy()
 
         phone_body_id = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "phone")
         self._phone_mocap_id = int(self.model.body_mocapid[phone_body_id])
@@ -99,13 +106,27 @@ class HumanoidActionEnv:
         self._phone_holder = "ground"
         self._step_count = 0
 
-        if noise_scale > 0.0:
-            self.data.qpos[self._root_qpos_adr + 0] += rng.uniform(-0.02, 0.02) * noise_scale
-            self.data.qpos[self._root_qpos_adr + 1] += rng.uniform(-0.02, 0.02) * noise_scale
-            self.data.qpos[self._joint_qpos_adrs] += rng.uniform(-0.03, 0.03, size=self.nu) * noise_scale
+        # Restore nominal scene positions before applying per-episode randomization
+        self.model.body_pos[self._chair_body_id] = self._chair_base_pos.copy()
+        self.model.body_pos[self._red_pelvis_body_id] = self._red_base_pos.copy()
+        self._phone_ground_pos = PHONE_GROUND_POS.copy()
 
-        # Smartphone starts clearly visible ON THE GROUND
-        self.data.mocap_pos[self._phone_mocap_id] = PHONE_GROUND_POS
+        if noise_scale > 0.0:
+            # Randomize Blue's start (x, y) & initial joint angles
+            self.data.qpos[self._root_qpos_adr + 0] += rng.uniform(-0.05, 0.05) * noise_scale
+            self.data.qpos[self._root_qpos_adr + 1] += rng.uniform(-0.06, 0.06) * noise_scale
+            self.data.qpos[self._joint_qpos_adrs] += rng.uniform(-0.05, 0.05, size=self.nu) * noise_scale
+
+            # Randomize Chair, Red fighter, and Phone-on-Ground positions (no fixed layout!)
+            self.model.body_pos[self._chair_body_id, 0] += rng.uniform(-0.04, 0.04) * noise_scale
+            self.model.body_pos[self._chair_body_id, 1] += rng.uniform(-0.05, 0.05) * noise_scale
+            self.model.body_pos[self._red_pelvis_body_id, 0] += rng.uniform(-0.05, 0.05) * noise_scale
+            self.model.body_pos[self._red_pelvis_body_id, 1] += rng.uniform(-0.05, 0.05) * noise_scale
+            self._phone_ground_pos[0] += rng.uniform(-0.07, 0.07) * noise_scale
+            self._phone_ground_pos[1] += rng.uniform(-0.07, 0.07) * noise_scale
+
+        # Smartphone starts clearly visible ON THE GROUND at its randomized spot
+        self.data.mocap_pos[self._phone_mocap_id] = self._phone_ground_pos
 
         # Relaxed initial poses
         self.data.ctrl[: self.nu] = 0.0
@@ -122,7 +143,7 @@ class HumanoidActionEnv:
         elif self._phone_holder == "red":
             self.data.mocap_pos[self._phone_mocap_id] = self.data.site_xpos[self._red_r_hand_site_id]
         else:
-            self.data.mocap_pos[self._phone_mocap_id] = PHONE_GROUND_POS
+            self.data.mocap_pos[self._phone_mocap_id] = self._phone_ground_pos
 
     def _update_partners(self):
         """Update Red (2-hand fighting / phone receiver) & Green (crouch pickup & handover)."""

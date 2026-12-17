@@ -1,33 +1,33 @@
 {
   "clean_canonical": {
-    "label": "Clean (Canonical Prompt)",
+    "label": "Clean (Randomized Pos)",
     "overall_rate": 100.0,
-    "passed": 40,
-    "total": 40,
-    "hz": 1968.7876401895153,
-    "ms_per_step": 0.5079267969722423,
+    "passed": 60,
+    "total": 60,
+    "hz": 1821.7407682645508,
+    "ms_per_step": 0.5489255208097651,
     "per_action": {
       "sit": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "sit down on the chair"
       },
       "fight": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "fight the red robot"
       },
       "fall": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "fall down to the floor"
       },
       "pick_phone": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "green humanoid sees the phone on the ground, picks it up, and gives it to red"
       }
@@ -36,32 +36,32 @@
   "unseen_paraphrase": {
     "label": "Held-Out Unseen Paraphrase",
     "overall_rate": 100.0,
-    "passed": 40,
-    "total": 40,
-    "hz": 1900.9932421660662,
-    "ms_per_step": 0.5260407968944492,
+    "passed": 60,
+    "total": 60,
+    "hz": 1842.4191213219274,
+    "ms_per_step": 0.5427646665339125,
     "per_action": {
       "sit": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "sit on the chair"
       },
       "fight": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "spar with the red opponent"
       },
       "fall": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "fall onto the ground"
       },
       "pick_phone": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "pick up the phone on the ground and give it to red"
       }
@@ -70,34 +70,102 @@
   "low_light": {
     "label": "Low-Light (0.60x Brightness)",
     "overall_rate": 100.0,
-    "passed": 40,
-    "total": 40,
-    "hz": 2013.1583807507586,
-    "ms_per_step": 0.496731906223431,
+    "passed": 60,
+    "total": 60,
+    "hz": 1892.8821914685273,
+    "ms_per_step": 0.5282948957452996,
     "per_action": {
       "sit": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "sit down on the chair"
       },
       "fight": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "fight the red robot"
       },
       "fall": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "fall down to the floor"
       },
       "pick_phone": {
-        "passed": 10,
-        "total": 10,
+        "passed": 15,
+        "total": 15,
         "rate": 100.0,
         "prompt": "green humanoid sees the phone on the ground, picks it up, and gives it to red"
+      }
+    }
+  },
+  "cam_dropout": {
+    "label": "Front-Cam Blackout",
+    "overall_rate": 100.0,
+    "passed": 60,
+    "total": 60,
+    "hz": 1884.9513654167117,
+    "ms_per_step": 0.530517666581242,
+    "per_action": {
+      "sit": {
+        "passed": 15,
+        "total": 15,
+        "rate": 100.0,
+        "prompt": "sit on the chair"
+      },
+      "fight": {
+        "passed": 15,
+        "total": 15,
+        "rate": 100.0,
+        "prompt": "spar with the red opponent"
+      },
+      "fall": {
+        "passed": 15,
+        "total": 15,
+        "rate": 100.0,
+        "prompt": "fall onto the ground"
+      },
+      "pick_phone": {
+        "passed": 15,
+        "total": 15,
+        "rate": 100.0,
+        "prompt": "pick up the phone on the ground and give it to red"
+      }
+    }
+  },
+  "ood_shift": {
+    "label": "OOD 2x Position Shift",
+    "overall_rate": 91.66666666666667,
+    "passed": 55,
+    "total": 60,
+    "hz": 1896.707820873801,
+    "ms_per_step": 0.527229333371603,
+    "per_action": {
+      "sit": {
+        "passed": 13,
+        "total": 15,
+        "rate": 86.66666666666667,
+        "prompt": "sit on the chair"
+      },
+      "fight": {
+        "passed": 14,
+        "total": 15,
+        "rate": 93.33333333333333,
+        "prompt": "spar with the red opponent"
+      },
+      "fall": {
+        "passed": 14,
+        "total": 15,
+        "rate": 93.33333333333333,
+        "prompt": "fall onto the ground"
+      },
+      "pick_phone": {
+        "passed": 14,
+        "total": 15,
+        "rate": 93.33333333333333,
+        "prompt": "pick up the phone on the ground and give it to red"
       }
     }
   }

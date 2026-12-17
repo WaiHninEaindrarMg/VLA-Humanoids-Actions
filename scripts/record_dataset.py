@@ -63,7 +63,7 @@ def main():
 
         while collected < args.episodes_per_action:
             seed_cursor += 1
-            env.reset(seed=seed_cursor, noise_scale=0.8)
+            env.reset(seed=seed_cursor, noise_scale=1.0)
             expert = ScriptedExpert(action_name, EPISODE_STEPS)
 
             # Pick a paraphrased training prompt for this episode
