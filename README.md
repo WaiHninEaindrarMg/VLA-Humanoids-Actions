@@ -14,7 +14,7 @@ A 14-DOF humanoid robot operating in an interactive 3-humanoid 3D physics world 
 ### What Is a Vision-Language-Action (VLA) System?
 A **Vision-Language-Action (VLA)** model is a single neural policy that maps:
 - **Vision (V):** Live RGB camera frames of the environment,
-- **Language (L):** A free-form natural-language instruction (e.g., `"sit on the chair"` or `"spar with the red opponent"`), and
+- **Language (L):** A free-form natural-language instruction (e.g., `"sit on the chair"` or `"spar with the red opponent"` or `"fall onto the ground"` or `"pick up the phone on the ground and give it to red"`), and
 - **Proprioception (State):** The robot's current joint angles, joint velocities, height, and tilt
 
 directly into **continuous motor commands (Actions)** in a closed-loop physics simulator.
