@@ -1,0 +1,28 @@
+# ==============================================================================
+# Multi-View Mini-VLA Humanoid Actions (MuJoCo) — Python Dependencies
+# ==============================================================================
+# NOTE: Install PyTorch + TorchVision FIRST with the CUDA build matching your GPU:
+#   - NVIDIA RTX 50-series (Blackwell, CUDA 12.8):
+#       pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   - NVIDIA RTX 30/40-series (CUDA 12.4):
+#       pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   - CPU-only:
+#       pip install torch torchvision
+#
+# Then install all packages below:
+#   pip install -r requirements.txt
+# ==============================================================================
+
+# --- Physics Simulation & Environment ---
+mujoco>=3.2.0,<5.0.0          # MuJoCo 3D physics engine & offscreen camera renderer (tested: 4.2.0)
+gymnasium>=1.0.0              # Standard RL/robotics environment utilities (tested: 1.4.0)
+numpy>=1.26.0                 # Numerical arrays & dataset storage (.npz)
+
+# --- Vision-Language-Action (CLIP Language Encoder & Imaging) ---
+transformers>=4.46.0          # Hugging Face CLIPTextModel & CLIPTokenizer (openai/clip-vit-base-patch32)
+Pillow>=10.0.0                # Image resizing & HD video banner/view labels
+
+# --- Demo Video Rendering, Charts & Progress Bars ---
+imageio[ffmpeg]>=2.34.0       # GIF & H.264 MP4 rendering for GitHub demos
+matplotlib>=3.9.0             # Training convergence & evaluation result figures
+tqdm>=4.66.0                  # Progress bars for dataset recording

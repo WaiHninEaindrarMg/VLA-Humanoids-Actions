@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Datasets & model checkpoints (too large for GitHub)
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.npz
+*.h5
+*.parquet
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

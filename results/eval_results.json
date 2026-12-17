@@ -1,0 +1,104 @@
+{
+  "clean_canonical": {
+    "label": "Clean (Canonical Prompt)",
+    "overall_rate": 100.0,
+    "passed": 40,
+    "total": 40,
+    "hz": 1968.7876401895153,
+    "ms_per_step": 0.5079267969722423,
+    "per_action": {
+      "sit": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "sit down on the chair"
+      },
+      "fight": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "fight the red robot"
+      },
+      "fall": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "fall down to the floor"
+      },
+      "pick_phone": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "green humanoid sees the phone on the ground, picks it up, and gives it to red"
+      }
+    }
+  },
+  "unseen_paraphrase": {
+    "label": "Held-Out Unseen Paraphrase",
+    "overall_rate": 100.0,
+    "passed": 40,
+    "total": 40,
+    "hz": 1900.9932421660662,
+    "ms_per_step": 0.5260407968944492,
+    "per_action": {
+      "sit": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "sit on the chair"
+      },
+      "fight": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "spar with the red opponent"
+      },
+      "fall": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "fall onto the ground"
+      },
+      "pick_phone": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "pick up the phone on the ground and give it to red"
+      }
+    }
+  },
+  "low_light": {
+    "label": "Low-Light (0.60x Brightness)",
+    "overall_rate": 100.0,
+    "passed": 40,
+    "total": 40,
+    "hz": 2013.1583807507586,
+    "ms_per_step": 0.496731906223431,
+    "per_action": {
+      "sit": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "sit down on the chair"
+      },
+      "fight": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "fight the red robot"
+      },
+      "fall": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "fall down to the floor"
+      },
+      "pick_phone": {
+        "passed": 10,
+        "total": 10,
+        "rate": 100.0,
+        "prompt": "green humanoid sees the phone on the ground, picks it up, and gives it to red"
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+<mujoco model="humanoid_actions">
+  <compiler angle="radian" inertiafromgeom="true"/>
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.35 0.55 0.75" rgb2="0.1 0.15 0.25" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.90 0.92" rgb2="0.72 0.75 0.80" width="512" height="512"/>
+    <material name="floor_mat" texture="grid" texrepeat="12 12" reflectance="0.15"/>
+    <material name="torso_mat" rgba="0.18 0.45 0.78 1"/>
+    <material name="blue_glove_mat" rgba="0.12 0.35 0.85 1"/>
+    <material name="red_torso_mat" rgba="0.82 0.20 0.20 1"/>
+    <material name="green_torso_mat" rgba="0.20 0.68 0.35 1"/>
+    <material name="limb_mat" rgba="0.82 0.85 0.88 1"/>
+    <material name="joint_mat" rgba="0.22 0.24 0.28 1"/>
+    <material name="visor_mat" rgba="0.10 0.85 0.95 1"/>
+    <material name="chair_mat" rgba="0.55 0.33 0.18 1"/>
+    <material name="phone_body_mat" rgba="0.08 0.10 0.13 1"/>
+    <material name="phone_screen_mat" rgba="0.18 0.92 1.00 1"/>
+  </asset>
+
+  <default>
+    <joint damping="2.0" armature="0.02" limited="true"/>
+    <geom contype="1" conaffinity="1" condim="3" friction="1.2 0.05 0.01" margin="0.001"/>
+    <position kp="120" kv="15" ctrlrange="-2.5 2.5"/>
+  </default>
+
+  <worldbody>
+    <light pos="2.0 -2.5 4.0" dir="-0.5 0.6 -1" directional="true" castshadow="true"/>
+    <light pos="-2.0 2.0 3.0" dir="0.5 -0.5 -1" directional="true" diffuse="0.4 0.4 0.4"/>
+
+    <!-- Ground plane -->
+    <geom name="floor" type="plane" size="6 6 0.1" material="floor_mat"/>
+
+    <!-- 3-Camera Multi-View VLA: Front 3D view + Side profile + Overhead Top view -->
+    <camera name="front_cam" pos="2.10 -2.45 1.72" xyaxes="0.74 0.67 0.0 -0.18 0.20 0.96" fovy="47"/>
+    <camera name="side_cam" pos="0.38 -2.85 1.22" xyaxes="1.0 0.0 0.0 0.0 0.11 0.99" fovy="46"/>
+    <camera name="top_cam" pos="0.38 0.22 3.75" xyaxes="1.0 0.0 0.0 0.0 1.0 0.0" fovy="46"/>
+
+    <!-- Chair behind Blue humanoid (for SITTING action) -->
+    <body name="chair" pos="-0.30 0.0 0.0">
+      <geom name="chair_seat" type="box" pos="0 0 0.47" size="0.22 0.24 0.03" material="chair_mat"/>
+      <geom name="chair_back" type="box" pos="-0.20 0 0.76" size="0.025 0.24 0.26" material="chair_mat"/>
+      <geom name="chair_leg_fl" type="box" pos="0.18 0.20 0.22" size="0.025 0.025 0.22" material="chair_mat"/>
+      <geom name="chair_leg_fr" type="box" pos="0.18 -0.20 0.22" size="0.025 0.025 0.22" material="chair_mat"/>
+      <geom name="chair_leg_bl" type="box" pos="-0.18 0.20 0.22" size="0.025 0.025 0.22" material="chair_mat"/>
+      <geom name="chair_leg_br" type="box" pos="-0.18 -0.20 0.22" size="0.025 0.025 0.22" material="chair_mat"/>
+    </body>
+
+    <!-- Movable Smartphone ON THE GROUND (clearly visible in Front, Side, and Top views!) -->
+    <body name="phone" mocap="true" pos="0.45 0.42 0.016">
+      <geom name="phone_body" type="box" size="0.068 0.115 0.014" material="phone_body_mat" contype="0" conaffinity="0"/>
+      <geom name="phone_screen" type="box" pos="0 0 0.011" size="0.056 0.098 0.005" material="phone_screen_mat" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Humanoid #2: RED Articulated Fighter (2-hand boxing) & Phone Receiver -->
+    <body name="red_pelvis" pos="0.80 0.0 0.845" euler="0 0 3.14159">
+      <geom type="box" size="0.09 0.13 0.06" material="joint_mat"/>
+      <geom type="capsule" fromto="0 -0.10 -0.05 0 -0.10 -0.79" size="0.05" material="limb_mat"/>
+      <geom type="box" pos="0.04 -0.10 -0.82" size="0.12 0.065 0.025" material="joint_mat"/>
+      <geom type="capsule" fromto="0 0.10 -0.05 0 0.10 -0.79" size="0.05" material="limb_mat"/>
+      <geom type="box" pos="0.04 0.10 -0.82" size="0.12 0.065 0.025" material="joint_mat"/>
+
+      <body name="red_torso" pos="0.0 0.0 0.06">
+        <joint name="red_torso_pitch" type="hinge" axis="0 1 0" range="-0.5 0.6"/>
+        <joint name="red_torso_yaw" type="hinge" axis="0 0 1" range="-1.5 1.5"/>
+        <geom type="box" pos="0 0 0.21" size="0.10 0.15 0.20" material="red_torso_mat"/>
+        <geom type="cylinder" pos="0 0 0.44" size="0.04 0.03" material="joint_mat"/>
+        <geom type="sphere" pos="0 0 0.55" size="0.105" material="limb_mat"/>
+        <geom type="box" pos="0.085 0 0.56" size="0.03 0.075 0.03" material="visor_mat"/>
+
+        <!-- Red Right Arm (faces +Y in world frame, toward Green!) -->
+        <body name="red_r_upper_arm" pos="0.0 -0.19 0.36">
+          <joint name="red_r_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.3 0.8"/>
+          <geom type="sphere" size="0.045" material="joint_mat"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat"/>
+          <body name="red_r_forearm" pos="0.0 0.0 -0.26">
+            <joint name="red_r_elbow" type="hinge" axis="0 1 0" range="-2.2 0.1"/>
+            <geom type="sphere" size="0.038" material="joint_mat"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat"/>
+            <geom type="sphere" pos="0 0 -0.26" size="0.055" material="red_torso_mat"/>
+            <site name="red_r_hand_site" pos="0 0 -0.26" size="0.02" rgba="1 0 0 0.5"/>
+          </body>
+        </body>
+
+        <!-- Red Left Arm (faces -Y in world frame) -->
+        <body name="red_l_upper_arm" pos="0.0 0.19 0.36">
+          <joint name="red_l_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.3 0.8"/>
+          <geom type="sphere" size="0.045" material="joint_mat"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat"/>
+          <body name="red_l_forearm" pos="0.0 0.0 -0.26">
+            <joint name="red_l_elbow" type="hinge" axis="0 1 0" range="-2.2 0.1"/>
+            <geom type="sphere" size="0.038" material="joint_mat"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat"/>
+            <geom type="sphere" pos="0 0 -0.26" size="0.055" material="red_torso_mat"/>
+            <site name="red_l_hand_site" pos="0 0 -0.26" size="0.02" rgba="1 0 0 0.5"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Humanoid #3: GREEN Articulated Helper (can crouch down to ground to pick phone & hand to Red!) -->
+    <body name="green_base" pos="0.60 0.72 0.0" euler="0 0 -1.5708">
+      <!-- Vertical crouch slide joint so Green smoothly squats down to the ground & stands back up -->
+      <body name="green_pelvis" pos="0.0 0.0 0.845">
+        <joint name="green_crouch_z" type="slide" axis="0 0 1" range="-0.48 0.02"/>
+        <geom type="box" size="0.09 0.13 0.06" material="joint_mat"/>
+
+        <!-- Bent-leg visuals linked to crouch height -->
+        <body name="green_r_leg" pos="0.0 -0.10 -0.05">
+          <joint name="green_leg_bend" type="hinge" axis="0 1 0" range="-1.4 0.1"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.38" size="0.052" material="limb_mat"/>
+          <body name="green_r_shin" pos="0 0 -0.38">
+            <joint name="green_knee_bend" type="hinge" axis="0 1 0" range="0.0 2.0"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.38" size="0.045" material="limb_mat"/>
+            <geom type="box" pos="0.04 0 -0.40" size="0.12 0.065 0.025" material="joint_mat"/>
+          </body>
+        </body>
+        <body name="green_l_leg" pos="0.0 0.10 -0.05">
+          <joint name="green_l_leg_bend" type="hinge" axis="0 1 0" range="-1.4 0.1"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.38" size="0.052" material="limb_mat"/>
+          <body name="green_l_shin" pos="0 0 -0.38">
+            <joint name="green_l_knee_bend" type="hinge" axis="0 1 0" range="0.0 2.0"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.38" size="0.045" material="limb_mat"/>
+            <geom type="box" pos="0.04 0 -0.40" size="0.12 0.065 0.025" material="joint_mat"/>
+          </body>
+        </body>
+
+        <body name="green_torso" pos="0.0 0.0 0.06">
+          <joint name="green_torso_pitch" type="hinge" axis="0 1 0" range="-0.4 1.2"/>
+          <joint name="green_torso_yaw" type="hinge" axis="0 0 1" range="-1.5 1.5"/>
+          <geom type="box" pos="0 0 0.21" size="0.10 0.15 0.20" material="green_torso_mat"/>
+          <geom type="cylinder" pos="0 0 0.44" size="0.04 0.03" material="joint_mat"/>
+          <geom type="sphere" pos="0 0 0.55" size="0.105" material="limb_mat"/>
+          <geom type="box" pos="0.085 0 0.56" size="0.03 0.075 0.03" material="visor_mat"/>
+
+          <!-- Green Right Arm (reaches down to phone on ground, then hands to Red!) -->
+          <body name="green_r_upper_arm" pos="0.0 -0.19 0.36">
+            <joint name="green_r_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.3 0.8"/>
+            <joint name="green_r_shoulder_roll" type="hinge" axis="1 0 0" range="-1.2 0.4"/>
+            <geom type="sphere" size="0.045" material="joint_mat"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat"/>
+            <body name="green_r_forearm" pos="0.0 0.0 -0.26">
+              <joint name="green_r_elbow" type="hinge" axis="0 1 0" range="-2.2 0.1"/>
+              <geom type="sphere" size="0.038" material="joint_mat"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat"/>
+              <geom type="sphere" pos="0 0 -0.26" size="0.050" material="green_torso_mat"/>
+              <site name="green_r_hand_site" pos="0 0 -0.26" size="0.02" rgba="0 1 0 0.5"/>
+            </body>
+          </body>
+
+          <!-- Green Left Arm -->
+          <body name="green_l_upper_arm" pos="0.0 0.19 0.36">
+            <joint name="green_l_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.3 0.8"/>
+            <geom type="sphere" size="0.045" material="joint_mat"/>
+            <geom type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat"/>
+            <body name="green_l_forearm" pos="0.0 0.0 -0.26">
+              <joint name="green_l_elbow" type="hinge" axis="0 1 0" range="-2.2 0.1"/>
+              <geom type="sphere" size="0.038" material="joint_mat"/>
+              <geom type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat"/>
+              <geom type="sphere" pos="0 0 -0.26" size="0.050" material="green_torso_mat"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Humanoid #1: BLUE Main VLA Agent (14 position-controlled joints) -->
+    <body name="pelvis" pos="0.0 0.0 0.845">
+      <freejoint name="root"/>
+      <geom name="pelvis_geom" type="box" size="0.09 0.13 0.06" material="joint_mat" mass="8.0"/>
+
+      <body name="torso" pos="0.0 0.0 0.06">
+        <joint name="torso_pitch" type="hinge" axis="0 1 0" range="-0.9 1.1"/>
+        <joint name="torso_yaw" type="hinge" axis="0 0 1" range="-1.1 1.1"/>
+        <geom name="torso_geom" type="box" pos="0 0 0.21" size="0.10 0.15 0.20" material="torso_mat" mass="10.0"/>
+
+        <body name="head" pos="0.0 0.0 0.45">
+          <geom name="neck_geom" type="cylinder" pos="0 0 0.02" size="0.04 0.03" material="joint_mat" mass="0.5"/>
+          <geom name="head_geom" type="sphere" pos="0 0 0.13" size="0.105" material="limb_mat" mass="2.5"/>
+          <geom name="visor_geom" type="box" pos="0.085 0 0.14" size="0.03 0.075 0.03" material="visor_mat" mass="0.1"/>
+          <site name="mouth_site" pos="0.11 0.0 0.08" size="0.02" rgba="1 0.5 0 0.6"/>
+        </body>
+
+        <!-- Right Arm (-Y side) -->
+        <body name="right_upper_arm" pos="0.0 -0.19 0.36">
+          <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.4 1.2"/>
+          <joint name="r_shoulder_roll" type="hinge" axis="1 0 0" range="-1.5 0.4"/>
+          <geom name="r_shoulder_joint" type="sphere" size="0.045" material="joint_mat" mass="0.5"/>
+          <geom name="r_upper_arm_geom" type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat" mass="1.8"/>
+
+          <body name="right_forearm" pos="0.0 0.0 -0.26">
+            <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.3 0.1"/>
+            <geom name="r_elbow_joint" type="sphere" size="0.038" material="joint_mat" mass="0.3"/>
+            <geom name="r_forearm_geom" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat" mass="1.2"/>
+            <geom name="r_hand_geom" type="sphere" pos="0 0 -0.26" size="0.052" material="blue_glove_mat" mass="0.4"/>
+            <site name="r_hand_site" pos="0 0 -0.26" size="0.02" rgba="0 1 0 0.6"/>
+          </body>
+        </body>
+
+        <!-- Left Arm (+Y side) -->
+        <body name="left_upper_arm" pos="0.0 0.19 0.36">
+          <joint name="l_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.4 1.2"/>
+          <joint name="l_shoulder_roll" type="hinge" axis="1 0 0" range="-0.4 1.5"/>
+          <geom name="l_shoulder_joint" type="sphere" size="0.045" material="joint_mat" mass="0.5"/>
+          <geom name="l_upper_arm_geom" type="capsule" fromto="0 0 0 0 0 -0.26" size="0.04" material="limb_mat" mass="1.8"/>
+
+          <body name="left_forearm" pos="0.0 0.0 -0.26">
+            <joint name="l_elbow" type="hinge" axis="0 1 0" range="-2.3 0.1"/>
+            <geom name="l_elbow_joint" type="sphere" size="0.038" material="joint_mat" mass="0.3"/>
+            <geom name="l_forearm_geom" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.035" material="limb_mat" mass="1.2"/>
+            <geom name="l_hand_geom" type="sphere" pos="0 0 -0.26" size="0.052" material="blue_glove_mat" mass="0.4"/>
+            <site name="l_hand_site" pos="0 0 -0.26" size="0.02" rgba="0 1 0 0.6"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Right Leg (-Y side) -->
+      <body name="right_thigh" pos="0.0 -0.10 -0.05">
+        <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-1.7 0.8"/>
+        <geom name="r_hip_joint" type="sphere" size="0.055" material="joint_mat" mass="0.8"/>
+        <geom name="r_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.37" size="0.055" material="limb_mat" mass="4.5"/>
+
+        <body name="right_shin" pos="0.0 0.0 -0.37">
+          <joint name="r_knee" type="hinge" axis="0 1 0" range="-0.05 2.1"/>
+          <geom name="r_knee_joint" type="sphere" size="0.048" material="joint_mat" mass="0.5"/>
+          <geom name="r_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.37" size="0.045" material="limb_mat" mass="3.2"/>
+
+          <body name="right_foot" pos="0.0 0.0 -0.37">
+            <joint name="r_ankle" type="hinge" axis="0 1 0" range="-0.9 0.9"/>
+            <geom name="r_foot_geom" type="box" pos="0.04 0 -0.03" size="0.12 0.065 0.025" material="joint_mat" mass="2.5"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Left Leg (+Y side) -->
+      <body name="left_thigh" pos="0.0 0.10 -0.05">
+        <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-1.7 0.8"/>
+        <geom name="l_hip_joint" type="sphere" size="0.055" material="joint_mat" mass="0.8"/>
+        <geom name="l_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.37" size="0.055" material="limb_mat" mass="4.5"/>
+
+        <body name="left_shin" pos="0.0 0.0 -0.37">
+          <joint name="l_knee" type="hinge" axis="0 1 0" range="-0.05 2.1"/>
+          <geom name="l_knee_joint" type="sphere" size="0.048" material="joint_mat" mass="0.5"/>
+          <geom name="l_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.37" size="0.045" material="limb_mat" mass="3.2"/>
+
+          <body name="left_foot" pos="0.0 0.0 -0.37">
+            <joint name="l_ankle" type="hinge" axis="0 1 0" range="-0.9 0.9"/>
+            <geom name="l_foot_geom" type="box" pos="0.04 0 -0.03" size="0.12 0.065 0.025" material="joint_mat" mass="2.5"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- 0..13: BLUE VLA Agent | 14..19: RED Fighter/Receiver | 20..31: GREEN Crouch & Phone Picker -->
+  <actuator>
+    <position name="act_torso_pitch" joint="torso_pitch" kp="220" kv="25" ctrlrange="-0.9 1.1"/>
+    <position name="act_torso_yaw" joint="torso_yaw" kp="150" kv="18" ctrlrange="-1.1 1.1"/>
+
+    <position name="act_r_shoulder_pitch" joint="r_shoulder_pitch" kp="90" kv="12" ctrlrange="-2.4 1.2"/>
+    <position name="act_r_shoulder_roll" joint="r_shoulder_roll" kp="90" kv="12" ctrlrange="-1.5 0.4"/>
+    <position name="act_r_elbow" joint="r_elbow" kp="70" kv="10" ctrlrange="-2.3 0.1"/>
+
+    <position name="act_l_shoulder_pitch" joint="l_shoulder_pitch" kp="90" kv="12" ctrlrange="-2.4 1.2"/>
+    <position name="act_l_shoulder_roll" joint="l_shoulder_roll" kp="90" kv="12" ctrlrange="-0.4 1.5"/>
+    <position name="act_l_elbow" joint="l_elbow" kp="70" kv="10" ctrlrange="-2.3 0.1"/>
+
+    <position name="act_r_hip_pitch" joint="r_hip_pitch" kp="260" kv="30" ctrlrange="-1.7 0.8"/>
+    <position name="act_r_knee" joint="r_knee" kp="260" kv="30" ctrlrange="-0.05 2.1"/>
+    <position name="act_r_ankle" joint="r_ankle" kp="220" kv="25" ctrlrange="-0.9 0.9"/>
+
+    <position name="act_l_hip_pitch" joint="l_hip_pitch" kp="260" kv="30" ctrlrange="-1.7 0.8"/>
+    <position name="act_l_knee" joint="l_knee" kp="260" kv="30" ctrlrange="-0.05 2.1"/>
+    <position name="act_l_ankle" joint="l_ankle" kp="220" kv="25" ctrlrange="-0.9 0.9"/>
+
+    <!-- RED actuators (14..19) -->
+    <position name="act_red_torso_pitch" joint="red_torso_pitch" kp="180" kv="20" ctrlrange="-0.5 0.6"/>
+    <position name="act_red_torso_yaw" joint="red_torso_yaw" kp="140" kv="16" ctrlrange="-1.5 1.5"/>
+    <position name="act_red_r_shoulder" joint="red_r_shoulder_pitch" kp="110" kv="12" ctrlrange="-2.3 0.8"/>
+    <position name="act_red_r_elbow" joint="red_r_elbow" kp="90" kv="10" ctrlrange="-2.2 0.1"/>
+    <position name="act_red_l_shoulder" joint="red_l_shoulder_pitch" kp="110" kv="12" ctrlrange="-2.3 0.8"/>
+    <position name="act_red_l_elbow" joint="red_l_elbow" kp="90" kv="10" ctrlrange="-2.2 0.1"/>
+
+    <!-- GREEN actuators (20..31): crouch + legs + torso + arms -->
+    <position name="act_green_crouch_z" joint="green_crouch_z" kp="800" kv="80" ctrlrange="-0.48 0.02"/>
+    <position name="act_green_leg_bend" joint="green_leg_bend" kp="250" kv="25" ctrlrange="-1.4 0.1"/>
+    <position name="act_green_knee_bend" joint="green_knee_bend" kp="250" kv="25" ctrlrange="0.0 2.0"/>
+    <position name="act_green_l_leg_bend" joint="green_l_leg_bend" kp="250" kv="25" ctrlrange="-1.4 0.1"/>
+    <position name="act_green_l_knee_bend" joint="green_l_knee_bend" kp="250" kv="25" ctrlrange="0.0 2.0"/>
+    <position name="act_green_torso_pitch" joint="green_torso_pitch" kp="200" kv="22" ctrlrange="-0.4 1.2"/>
+    <position name="act_green_torso_yaw" joint="green_torso_yaw" kp="160" kv="18" ctrlrange="-1.5 1.5"/>
+    <position name="act_green_r_shoulder_pitch" joint="green_r_shoulder_pitch" kp="110" kv="12" ctrlrange="-2.3 0.8"/>
+    <position name="act_green_r_shoulder_roll" joint="green_r_shoulder_roll" kp="110" kv="12" ctrlrange="-1.2 0.4"/>
+    <position name="act_green_r_elbow" joint="green_r_elbow" kp="90" kv="10" ctrlrange="-2.2 0.1"/>
+    <position name="act_green_l_shoulder_pitch" joint="green_l_shoulder_pitch" kp="110" kv="12" ctrlrange="-2.3 0.8"/>
+    <position name="act_green_l_elbow" joint="green_l_elbow" kp="90" kv="10" ctrlrange="-2.2 0.1"/>
+  </actuator>
+</mujoco>
