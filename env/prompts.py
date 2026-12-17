@@ -40,10 +40,10 @@ TRAIN_PROMPTS = {
     ],
 }
 
-# Never seen during training! Used to test unseen language generalization.
+# Never seen during training! Explicit robot names so viewers know exactly who acts.
 TEST_PROMPTS = {
-    "sit": "sit on the chair",
-    "fight": "spar with the red opponent",
-    "fall": "fall onto the ground",
-    "pick_phone": "pick up the phone on the ground and give it to red",
+    "sit": "blue humanoid sit on the chair",
+    "fight": "blue humanoid fight with the red humanoid",
+    "fall": "blue humanoid fall onto the ground",
+    "pick_phone": "green humanoid pick up the phone on the ground and give it to red humanoid",
 }

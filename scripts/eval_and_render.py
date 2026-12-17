@@ -47,20 +47,30 @@ def load_vla(checkpoint_path: str, device: torch.device):
     return model, ckpt["norm_stats"], cfg["chunk_size"]
 
 
-def add_banner(frame: np.ndarray, title: str) -> np.ndarray:
-    """Add a clean HD header bar with the live text prompt and Front / Side / Top labels."""
+ACTION_ROLE_NOTES = {
+    "sit": "Roles: BLUE (VLA Agent) sits on chair  |  RED & GREEN: Idle",
+    "fight": "Roles: BLUE (VLA Agent) & RED (Reactive Partner) fight  |  GREEN: Idle",
+    "fall": "Roles: BLUE (VLA Agent) falls onto ground  |  RED & GREEN: Idle",
+    "pick_phone": "Roles: BLUE (VLA Agent) stands still  |  GREEN picks phone -> RED receives",
+}
+
+
+def add_banner(frame: np.ndarray, title: str, subtitle: str = "") -> np.ndarray:
+    """Add a clean 2-line HD header bar with the prompt, robot roles, and Front/Side/Top labels."""
     h, w, _ = frame.shape
-    banner_h = 48
+    banner_h = 80  # 480 + 80 = 560 (divisible by 16 for clean H.264 MP4)
     canvas = Image.new("RGB", (w, h + banner_h), (20, 24, 32))
     canvas.paste(Image.fromarray(frame), (0, banner_h))
     draw = ImageDraw.Draw(canvas)
     try:
         font_lg = ImageFont.truetype("arial.ttf", 22)
+        font_md = ImageFont.truetype("arial.ttf", 17)
         font_sm = ImageFont.truetype("arial.ttf", 16)
     except OSError:
-        font_lg = ImageFont.load_default()
-        font_sm = ImageFont.load_default()
-    draw.text((16, 11), title, fill=(245, 248, 252), font=font_lg)
+        font_lg = font_md = font_sm = ImageFont.load_default()
+    draw.text((16, 10), title, fill=(245, 248, 252), font=font_lg)
+    if subtitle:
+        draw.text((16, 44), subtitle, fill=(130, 210, 255), font=font_md)
 
     # Label each of the 3 camera views cleanly in the top-left of each panel
     panel_w = w // 3
@@ -86,6 +96,7 @@ def rollout_vla(
     replan_every: int = 4,
     record_frames: bool = False,
     banner_text: str = "",
+    banner_subtitle: str = "",
     hi_res_env: HumanoidActionEnv | None = None,
 ):
     env.reset(seed=seed, noise_scale=noise_scale)
@@ -139,7 +150,7 @@ def rollout_vla(
             if record_frames and step % 2 == 0:
                 f_img, s_img, t_img = hi_res_env.render_all()
                 combo = np.concatenate([f_img, s_img, t_img], axis=1)
-                frames.append(add_banner(combo, banner_text))
+                frames.append(add_banner(combo, banner_text, banner_subtitle))
 
     return history, frames, infer_time
 
@@ -222,7 +233,8 @@ def main():
             for i in range(args.seeds):
                 seed = 2000 + i
                 record = (cond_key == "unseen_paraphrase" and i == 0)
-                banner = f'Mini-VLA: "{prompt}"'
+                banner = f'VLA Prompt: "{prompt}"'
+                subtitle = ACTION_ROLE_NOTES[action_name]
                 history, frames, inf_t = rollout_vla(
                     env,
                     model,
@@ -235,6 +247,7 @@ def main():
                     drop_front_cam=drop_front,
                     record_frames=record,
                     banner_text=banner,
+                    banner_subtitle=subtitle,
                     hi_res_env=hi_res_env if record else None,
                 )
                 ok, _ = check_action_success(action_name, history)

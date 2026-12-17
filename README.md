@@ -5,7 +5,14 @@ A 14-DOF humanoid robot operating in an interactive 3-humanoid 3D physics world 
 
 ![Multi-View Mini-VLA Humanoid Actions Demo](assets/demo_vla_preview.gif)
 
-*Live closed-loop evaluation rollout driven purely by **held-out unseen English prompts** (`Front View | Side View | Top View`). Full HD `1440×528` MP4 video: [`assets/vla_humanoid_demo.mp4`](assets/vla_humanoid_demo.mp4).*
+*Live closed-loop evaluation rollout driven by **explicit robot-named held-out prompts** (`Front View | Side View | Top View`). Full HD `1440×560` MP4 video: [`assets/vla_humanoid_demo.mp4`](assets/vla_humanoid_demo.mp4).*
+
+> [!NOTE]
+> **Who Is Controlled by the VLA? (3-Humanoid Role Breakdown)**
+> - **Blue Humanoid (Center):** The **14-DOF VLA-controlled agent**. It receives the 3 camera views + English prompt and directly outputs motor actions (`sit`, `fight`, `fall`, or `stand still` during `pick_phone`).
+> - **Red Humanoid (Front):** **Reactive sparring partner & phone receiver** (6-DOF). Automatically fights back with both hands when Blue initiates `fight`, and turns to receive the smartphone from Green during `pick_phone`.
+> - **Green Humanoid (Back-Side):** **Reactive helper** (12-DOF). Automatically sees the smartphone on the ground, crouches to pick it up, stands back up, and hands it mid-air to Red when Blue stands still on the `pick_phone` prompt.
+> - Every demo frame explicitly displays both the **VLA Prompt** and the **exact role of Blue, Red, and Green** in the top banner.
 
 ---
 
@@ -83,10 +90,10 @@ Robot State (30D) ──► State MLP         ──► [State]   ┘           
 
 | Action | Description | Held-Out Unseen Test Prompt | Physical Success Check |
 | :--- | :--- | :--- | :--- |
-| **`sit`** | Blue bends knees & lowers upright onto the wooden chair backrest (Green & Red remain still). | `"sit on the chair"` | `0.48 <= pelvis_z <= 0.72 m` and `pelvis_x <= -0.08 m` |
-| **`fight`** | Blue & Red engage in a face-to-face two-handed boxing exchange. | `"spar with the red opponent"` | `min_pelvis_z >= 0.68 m`, `max_punch_x >= 0.42 m`, and Red fights back |
-| **`fall`** | Blue loses balance and collapses flat onto the floor. | `"fall onto the ground"` | `min_head_z <= 0.75 m` |
-| **`pick_phone`** | Blue stands still & upright while Green sees the phone on the ground, crouches to pick it up, stands up, and hands it to Red. | `"pick up the phone on the ground and give it to red"` | `min_pelvis_z >= 0.70 m`, Green picks phone off ground, and Red receives it |
+| **`sit`** | Blue bends knees & lowers upright onto the wooden chair backrest (Green & Red remain still). | `"blue humanoid sit on the chair"` | `0.48 <= pelvis_z <= 0.72 m` and `pelvis_x <= -0.08 m` |
+| **`fight`** | Blue & Red engage in a face-to-face two-handed boxing exchange. | `"blue humanoid fight with the red humanoid"` | `min_pelvis_z >= 0.68 m`, `max_punch_x >= 0.42 m`, and Red fights back |
+| **`fall`** | Blue loses balance and collapses flat onto the floor. | `"blue humanoid fall onto the ground"` | `min_head_z <= 0.75 m` |
+| **`pick_phone`** | Blue stands still & upright while Green sees the phone on the ground, crouches to pick it up, stands up, and hands it to Red. | `"green humanoid pick up the phone on the ground and give it to red humanoid"` | `min_pelvis_z >= 0.70 m`, Green picks phone off ground, and Red receives it |
 
 ---
 

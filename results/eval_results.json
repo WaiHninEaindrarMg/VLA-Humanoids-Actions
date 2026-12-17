@@ -4,8 +4,8 @@
     "overall_rate": 100.0,
     "passed": 60,
     "total": 60,
-    "hz": 1821.7407682645508,
-    "ms_per_step": 0.5489255208097651,
+    "hz": 1835.3209697815407,
+    "ms_per_step": 0.5448638229851591,
     "per_action": {
       "sit": {
         "passed": 15,
@@ -38,32 +38,32 @@
     "overall_rate": 100.0,
     "passed": 60,
     "total": 60,
-    "hz": 1842.4191213219274,
-    "ms_per_step": 0.5427646665339125,
+    "hz": 1814.5065483841406,
+    "ms_per_step": 0.5511140209940398,
     "per_action": {
       "sit": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "sit on the chair"
+        "prompt": "blue humanoid sit on the chair"
       },
       "fight": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "spar with the red opponent"
+        "prompt": "blue humanoid fight with the red humanoid"
       },
       "fall": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "fall onto the ground"
+        "prompt": "blue humanoid fall onto the ground"
       },
       "pick_phone": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "pick up the phone on the ground and give it to red"
+        "prompt": "green humanoid pick up the phone on the ground and give it to red humanoid"
       }
     }
   },
@@ -72,8 +72,8 @@
     "overall_rate": 100.0,
     "passed": 60,
     "total": 60,
-    "hz": 1892.8821914685273,
-    "ms_per_step": 0.5282948957452996,
+    "hz": 1889.322057006302,
+    "ms_per_step": 0.5292903855600647,
     "per_action": {
       "sit": {
         "passed": 15,
@@ -106,32 +106,32 @@
     "overall_rate": 100.0,
     "passed": 60,
     "total": 60,
-    "hz": 1884.9513654167117,
-    "ms_per_step": 0.530517666581242,
+    "hz": 1890.500442955176,
+    "ms_per_step": 0.5289604684973407,
     "per_action": {
       "sit": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "sit on the chair"
+        "prompt": "blue humanoid sit on the chair"
       },
       "fight": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "spar with the red opponent"
+        "prompt": "blue humanoid fight with the red humanoid"
       },
       "fall": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "fall onto the ground"
+        "prompt": "blue humanoid fall onto the ground"
       },
       "pick_phone": {
         "passed": 15,
         "total": 15,
         "rate": 100.0,
-        "prompt": "pick up the phone on the ground and give it to red"
+        "prompt": "green humanoid pick up the phone on the ground and give it to red humanoid"
       }
     }
   },
@@ -140,32 +140,32 @@
     "overall_rate": 91.66666666666667,
     "passed": 55,
     "total": 60,
-    "hz": 1896.707820873801,
-    "ms_per_step": 0.527229333371603,
+    "hz": 1888.0100479582868,
+    "ms_per_step": 0.5296581981019699,
     "per_action": {
       "sit": {
         "passed": 13,
         "total": 15,
         "rate": 86.66666666666667,
-        "prompt": "sit on the chair"
+        "prompt": "blue humanoid sit on the chair"
       },
       "fight": {
         "passed": 14,
         "total": 15,
         "rate": 93.33333333333333,
-        "prompt": "spar with the red opponent"
+        "prompt": "blue humanoid fight with the red humanoid"
       },
       "fall": {
         "passed": 14,
         "total": 15,
         "rate": 93.33333333333333,
-        "prompt": "fall onto the ground"
+        "prompt": "blue humanoid fall onto the ground"
       },
       "pick_phone": {
         "passed": 14,
         "total": 15,
         "rate": 93.33333333333333,
-        "prompt": "pick up the phone on the ground and give it to red"
+        "prompt": "green humanoid pick up the phone on the ground and give it to red humanoid"
       }
     }
   }
